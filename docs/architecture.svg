@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="634" height="371" viewBox="0 0 634 371" role="img" aria-labelledby="title description">
+  <title id="title">Ridge regression with nearly collinear features · Architecture and data flow</title>
+  <desc id="description">Synthetic data x2 = x1 + tiny noise → surface.py loss grid, lam=0 vs lam=10. Synthetic data x2 = x1 + tiny noise → stability.py 500 bootstrap refits. surface.py loss grid, lam=0 vs lam=10 → rss_surfaces.png valley vs bowl. stability.py 500 bootstrap refits → console: coefficient std OLS vs ridge.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+  </defs>
+  <rect x="1" y="1" width="632" height="369" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M257.82,76.33 C243.32,87.68 227.21,100.29 212.08,112.14" class="edge-bg"/><path d="M257.82,76.33 C243.32,87.68 227.21,100.29 212.08,112.14" class="edge"/><polygon class="arrow" points="214.7,114.67 204.37,118.18 210.26,108.99"/></g>
+    <g class="gray"><path d="M353.18,76.33 C367.68,87.68 383.79,100.29 398.92,112.14" class="edge-bg"/><path d="M353.18,76.33 C367.68,87.68 383.79,100.29 398.92,112.14" class="edge"/><polygon class="arrow" points="400.75,108.99 406.63,118.18 396.3,114.67"/></g>
+    <g class="gray"><path d="M153.5,197.33 C153.5,206.97 153.5,217.51 153.5,227.72" class="edge-bg"/><path d="M153.5,197.33 C153.5,206.97 153.5,217.51 153.5,227.72" class="edge"/><polygon class="arrow" points="157.11,227.58 153.5,237.88 149.9,227.58"/></g>
+    <g class="gray"><path d="M457.5,197.33 C457.5,206.97 457.5,217.51 457.5,227.72" class="edge-bg"/><path d="M457.5,197.33 C457.5,206.97 457.5,217.51 457.5,227.72" class="edge"/><polygon class="arrow" points="461.11,227.58 457.5,237.88 453.9,227.58"/></g>
+    <g class="ink"><rect class="node" x="183" y="0" width="245" height="76" rx="14"/><circle class="well" cx="214" cy="38" r="20"/><use xlink:href="#i-grid" transform="translate(200.8,24.8) scale(.55)"/><text x="326.5" y="32.5" class="main">Synthetic data</text><text x="326.5" y="55.5" class="sub">x2 = x1 + tiny noise</text></g>
+    <g class="green"><rect class="node" x="0" y="121.01" width="307" height="76" rx="14"/><circle class="well" cx="31" cy="159.01" r="20"/><use xlink:href="#i-bars" transform="translate(17.8,145.81) scale(.55)"/><text x="174.5" y="153.51" class="main">surface.py</text><text x="174.5" y="176.51" class="sub">loss grid, lam=0 vs lam=10</text></g>
+    <g class="blue"><rect class="node" x="333.5" y="121.01" width="248" height="76" rx="14"/><circle class="well" cx="364.5" cy="159.01" r="20"/><use xlink:href="#i-code" transform="translate(351.3,145.81) scale(.55)"/><text x="478.5" y="153.51" class="main">stability.py</text><text x="478.5" y="176.51" class="sub">500 bootstrap refits</text></g>
+    <g class="green"><rect class="node" x="45" y="242.01" width="217" height="76" rx="14"/><circle class="well" cx="76" cy="280.01" r="20"/><use xlink:href="#i-check" transform="translate(62.8,266.81) scale(.55)"/><text x="174.5" y="274.51" class="main">rss_surfaces.png</text><text x="174.5" y="297.51" class="sub">valley vs bowl</text></g>
+    <g class="green"><rect class="node" x="335.5" y="242.01" width="244" height="76" rx="14"/><circle class="well" cx="366.5" cy="280.01" r="20"/><use xlink:href="#i-check" transform="translate(353.3,266.81) scale(.55)"/><text x="478.5" y="274.51" class="main">console: coefficient</text><text x="478.5" y="297.51" class="sub">std OLS vs ridge</text></g>
+  </g>
+</svg>
