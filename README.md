@@ -1,42 +1,31 @@
-# ridge-collinearity-valley
+# Ridge regression with nearly collinear features
 
-L2 regularization is usually introduced as an overfitting fix. This demo
-shows its *other* job: resolving multicollinearity — and, along the way,
-explains why the method is literally named **ridge** regression.
+Fit two highly correlated features with ordinary least squares (OLS)
+and ridge regression. A loss surface and repeated bootstrap fits show
+how the penalty affects the stability of individual coefficients.
 
-## Why
+## Why the loss surface has a valley
 
-When two features are (nearly) copies of each other, the least-squares loss
-over the coefficients (θ1, θ2) is not a bowl but a **valley**: any split of
-the total weight between the two collinear features fits equally well, so
-there is no unique minimizer. Flip the sign (maximize likelihood instead of
-minimizing squared error) and the valley becomes a *ridge* — hence the name.
+With two identical columns, the prediction depends only on
+$`\theta_1+\theta_2`$. Any pair with the same sum gives the same loss.
+Nearly identical columns produce a shallow valley. The optimum can still
+be unique, but a small change in the sample can move it far along the valley.
 
-Adding the penalty `λ·(θ1² + θ2²)` curves the valley floor into a bowl with
-one global minimum. This repo makes that visible twice:
-
-1. **Geometrically** — 3D loss surfaces with and without the penalty.
-2. **Statistically** — bootstrap refits where the OLS coefficients swing by
-   orders of magnitude while ridge coefficients barely move (and the OLS
-   *sum* θ1+θ2 stays stable, which is the valley in numeric form).
+Adding the ridge penalty $`\lambda(\theta_1^2+\theta_2^2)`$ for positive
+$`\lambda`$ adds curvature in that direction. Compare the two surfaces, then
+look at the bootstrap spread of the individual coefficients and their sum.
 
 ## Code map
 
 | File | What it does |
 |------|--------------|
-| `surface.py` | Generates two nearly-collinear features, evaluates the loss on a (θ1, θ2) grid for λ=0 and λ=10, plots both 3D surfaces to `rss_surfaces.png`, and prints a "near-minimum fraction" diagnostic that quantifies the flat valley. |
-| `stability.py` | 500 bootstrap resamples: closed-form OLS vs. ridge `(XᵀX + λI)⁻¹Xᵀy`. Reports per-coefficient means ± stds and the OLS instability ratio. |
+| `surface.py` | Generates two nearly-collinear features, evaluates the loss on a $`(\theta_1,\theta_2)`$ grid for $`\lambda=0`$ and $`\lambda=10`$, plots both 3D surfaces to `rss_surfaces.png`, and prints a "near-minimum fraction" diagnostic that quantifies the flat valley. |
+| `stability.py` | 500 bootstrap resamples: closed-form OLS vs. ridge $`(X^{\mathsf T}X+\lambda I)^{-1}X^{\mathsf T}y`$. Reports per-coefficient means ± stds and the OLS instability ratio. |
 | `requirements.txt` | numpy, matplotlib. |
 
 ## How the pieces fit
 
-```mermaid
-flowchart LR
-    D[Synthetic data\nx2 = x1 + tiny noise] --> S[surface.py\nloss grid, lam=0 vs lam=10]
-    D --> B[stability.py\n500 bootstrap refits]
-    S --> P[rss_surfaces.png\nvalley vs bowl]
-    B --> T[console: coefficient\nstd OLS vs ridge]
-```
+![Ridge regression with nearly collinear features · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
@@ -46,10 +35,9 @@ python surface.py     # 3D surfaces + valley diagnostic
 python stability.py   # bootstrap coefficient stability
 ```
 
-Expected outcome: the unpenalized surface reports a large near-minimum grid
-fraction (a flat valley of minimizers); the penalized one collapses to a
-single point. The bootstrap shows OLS coefficient standard deviations tens
-of times larger than ridge's, while θ1+θ2 stays pinned in both.
+Compare the fraction of grid points near the minimum before and after
+regularization. The OLS coefficients can vary substantially across bootstrap
+samples even when their sum stays stable.
 
 Related reading: scikit-learn's
 [Ridge regression](https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression)
